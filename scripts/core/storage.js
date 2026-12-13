@@ -1,5 +1,5 @@
 /**
- * AdVantage: browser storage.
+ * EchoForm: browser storage.
  *
  * The only module that reads and writes localStorage and sessionStorage. A corrupt or blocked store
  * throws a clear error instead of silently replacing the saved workspace.

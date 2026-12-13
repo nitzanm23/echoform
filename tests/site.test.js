@@ -1,5 +1,5 @@
 /**
- * AdVantage: site tests.
+ * EchoForm: site tests.
  *
  * Static checks with no browser: local files, self-hosted assets, icons, page metadata, ARIA
  * references, indexing, and README links.
@@ -37,8 +37,8 @@ test("every local file a page or component links to exists", () => {
   for (const file of [...pages, ...components]) {
     for (const [, url] of read(file).matchAll(/\b(?:href|src)="([^"]+)"/g)) {
       if (/^(?:https?:|mailto:|tel:|#|data:)/.test(url)) continue;
-      // 404.html sets <base href="/advantage/">, the site's root on GitHub Pages
-      const path = url.split(/[?#]/)[0].replace(/^\/advantage\//, "./");
+      // 404.html sets <base href="/echoform/">, the site's root on GitHub Pages
+      const path = url.split(/[?#]/)[0].replace(/^\/echoform\//, "./");
       assert.ok(
         existsSync(resolve(root, path)),
         `${file} links to a missing file: ${url}`,
@@ -79,7 +79,7 @@ test("every page has the shared metadata, one h1, and unique ids", () => {
     assert.match(html, /<html lang="en">/, file);
     assert.match(
       html,
-      /<title>[^<]+\| ?AdVantage|<title>AdVantage \|/,
+      /<title>[^<]+\| ?EchoForm|<title>EchoForm \|/,
       `${file}: title`,
     );
     assert.match(

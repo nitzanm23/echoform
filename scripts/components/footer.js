@@ -1,5 +1,5 @@
 /**
- * AdVantage: shared footer.
+ * EchoForm: shared footer.
  *
  * Loads components/footer.html into every page, keeps the copyright year current, sends the logo to
  * the home page or the dashboard, and hides workspace links from signed-out visitors.

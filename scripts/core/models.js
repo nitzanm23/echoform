@@ -1,5 +1,5 @@
 /**
- * AdVantage: data models.
+ * EchoForm: data models.
  *
  * Pure helpers that create and check users, sessions, campaigns, and assets: password hashing with
  * a per-user salt, session expiry, unique campaign names, and campaign date rules.

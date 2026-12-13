@@ -1,5 +1,5 @@
 /**
- * AdVantage: newsletter preview.
+ * EchoForm: newsletter preview.
  *
  * Read-only view of one saved newsletter, laid out like an email with its header, content, and call
  * to action.
@@ -611,7 +611,7 @@ function initNewsletterPreviewPage() {
 
   renderNewsletterPreview();
 
-  window.addEventListener("advantage:theme-change", () => {
+  window.addEventListener("echoform:theme-change", () => {
     state.meta = normalizeMeta(state.asset);
     renderNewsletterPreview();
   });

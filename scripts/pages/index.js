@@ -1,5 +1,5 @@
 /**
- * AdVantage: home page.
+ * EchoForm: home page.
  *
  * Waits for the opening loader, points the main call to action at the workspace or the login page,
  * and starts the home page effects.
@@ -150,7 +150,7 @@ function renderSecondaryCta() {
     return;
   }
 
-  cta.textContent = "Sign in to AdVantage";
+  cta.textContent = "Sign in to EchoForm";
   cta.href = "./login.html";
 }
 

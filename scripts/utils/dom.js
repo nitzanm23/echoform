@@ -1,5 +1,5 @@
 /**
- * AdVantage: DOM helpers.
+ * EchoForm: DOM helpers.
  *
  * Shortcuts for selecting elements, binding and delegating events, and running code once the DOM is
  * ready.

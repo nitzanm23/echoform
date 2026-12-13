@@ -1,5 +1,5 @@
 /**
- * AdVantage: templates page.
+ * EchoForm: templates page.
  *
  * Previews the three templates and creates a draft campaign from the chosen one. Signed-out
  * visitors go to the login page first and come back to finish.

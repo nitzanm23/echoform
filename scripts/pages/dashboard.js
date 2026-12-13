@@ -1,5 +1,5 @@
 /**
- * AdVantage: dashboard.
+ * EchoForm: dashboard.
  *
  * The signed-in home: greeting and clock, campaign and asset counts, recent campaigns, and quick
  * actions to create a campaign or an asset.

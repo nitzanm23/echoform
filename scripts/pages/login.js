@@ -1,5 +1,5 @@
 /**
- * AdVantage: login page.
+ * EchoForm: login page.
  *
  * Login, sign-up, and the local password reset, with field validation, password visibility toggles,
  * success dialogs, and the sample workspace button.

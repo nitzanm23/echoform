@@ -1,5 +1,5 @@
 /**
- * AdVantage: about page.
+ * EchoForm: about page.
  *
  * Shows a welcome line for signed-in users, animates the number cards, and reveals sections on
  * scroll.
@@ -104,7 +104,7 @@ function renderWelcomeMessage() {
   userLine.replaceChildren(
     "Welcome back, ",
     name,
-    ". Here's a closer look at AdVantage.",
+    ". Here's a closer look at EchoForm.",
   );
 }
 

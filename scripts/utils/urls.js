@@ -1,5 +1,5 @@
 /**
- * AdVantage: preview links.
+ * EchoForm: preview links.
  *
  * Builds the preview page URL of an asset from its type, campaign, and id.
  */

@@ -1,5 +1,5 @@
 /**
- * AdVantage: terms page.
+ * EchoForm: terms page.
  *
  * Scrolls smoothly to a section from the table of contents and reveals sections on scroll.
  */

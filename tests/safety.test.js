@@ -1,5 +1,5 @@
 /**
- * AdVantage: safety tests.
+ * EchoForm: safety tests.
  *
  * Safe URLs and images, cleaned metadata, the escaped HTML export, and the WCAG contrast helpers.
  */

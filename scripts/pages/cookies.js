@@ -1,7 +1,7 @@
 /**
- * AdVantage: cookies page.
+ * EchoForm: cookies page.
  *
- * Clears AdVantage's own saved data on request, leaving other sites on the same origin untouched.
+ * Clears EchoForm's own saved data on request, leaving other sites on the same origin untouched.
  */
 
 import "../components/navbar.js";
@@ -32,7 +32,7 @@ const CONFIG = Object.freeze({
   }),
   messages: Object.freeze({
     clearDataConfirmation:
-      "Are you sure? This will log you out and reset the AdVantage demo environment.",
+      "Are you sure? This will log you out and reset the EchoForm demo environment.",
   }),
 });
 

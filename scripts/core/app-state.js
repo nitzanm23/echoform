@@ -1,5 +1,5 @@
 /**
- * AdVantage: application state.
+ * EchoForm: application state.
  *
  * One object that the pages use for everything: the signed-in user, the saved users, and the user
  * and campaign services. It reloads from storage on init().

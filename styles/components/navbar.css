@@ -1,5 +1,5 @@
 /**
- * AdVantage: shared navbar.
+ * EchoForm: shared navbar.
  *
  * Links for signed-in and signed-out users, the mobile menu, the scrolled state, the theme toggle,
  * and the active link.
@@ -82,14 +82,14 @@ html[data-theme="dark"] .navbar__button:hover {
   filter: var(--drop-shadow-black);
 }
 
-/* The logo artwork is black: the dark theme shows it in white, also on hover */
+/* The dark theme swaps in the logo with light lettering */
 html[data-theme="dark"] .navbar__logo {
-  filter: brightness(0) invert(1);
+  content: url("../../assets/logos/logo-dark.svg");
 }
 
 html[data-theme="dark"] .navbar__brand:hover .navbar__logo,
 html[data-theme="dark"] .navbar__brand:focus-visible .navbar__logo {
-  filter: brightness(0) invert(1) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
 }
 
 /* ========== LINKS ========== */

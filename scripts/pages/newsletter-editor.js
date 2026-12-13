@@ -1,5 +1,5 @@
 /**
- * AdVantage: newsletter editor.
+ * EchoForm: newsletter editor.
  *
  * Edits one newsletter: sender, subject, preheader, logo, hero image, body, promotion, and call to
  * action (a URL or a landing page from the campaign), with a live preview.
@@ -998,7 +998,7 @@ function wireEvents() {
   dom.btnPublish()?.addEventListener("click", publishNewsletter);
   bindImageUpload("#newsletter-logo-file", "#newsletter-logo-url");
   bindImageUpload("#newsletter-hero-image-file", "#newsletter-hero-image-url");
-  window.addEventListener("advantage:theme-change", () => {
+  window.addEventListener("echoform:theme-change", () => {
     syncNewsletterStylesWithTheme();
   });
 }

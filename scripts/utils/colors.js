@@ -1,5 +1,5 @@
 /**
- * AdVantage: color contrast.
+ * EchoForm: color contrast.
  *
  * WCAG contrast helpers: the contrast ratio of two hex colors, and black or white text for a
  * background.

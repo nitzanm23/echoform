@@ -1,5 +1,5 @@
 /**
- * AdVantage: unsaved changes.
+ * EchoForm: unsaved changes.
  *
  * Tracks whether an editor form has unsaved changes and warns before the page is left, using the
  * form values themselves as the source of truth.

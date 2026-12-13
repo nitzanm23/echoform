@@ -1,5 +1,5 @@
 /**
- * AdVantage: asset covers.
+ * EchoForm: asset covers.
  *
  * Builds the small visual cover of a landing page, newsletter, or banner from its saved content,
  * for the template gallery and campaign cards. Image URLs pass through safeUrl first.

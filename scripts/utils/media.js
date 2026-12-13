@@ -1,5 +1,5 @@
 /**
- * AdVantage: images and URLs.
+ * EchoForm: images and URLs.
  *
  * Checks and resizes uploaded images before they enter browser storage, and cleans every saved URL
  * and metadata object (no javascript: URLs, no __proto__ keys).

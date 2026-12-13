@@ -1,5 +1,5 @@
 /**
- * AdVantage: landing page editor.
+ * EchoForm: landing page editor.
  *
  * Edits one landing page: hero text, logo, image, services, testimonials, contact block, colors,
  * and a connected banner, with a live preview. Saves a draft or marks the page ready.
@@ -1229,7 +1229,7 @@ function wireEvents() {
       saveDraft();
     });
   dom.btnPublish()?.addEventListener("click", publishLanding);
-  window.addEventListener("advantage:theme-change", syncHeroStylesWithTheme);
+  window.addEventListener("echoform:theme-change", syncHeroStylesWithTheme);
 }
 
 // --- Effects ---

@@ -1,5 +1,5 @@
 /**
- * AdVantage: landing page preview.
+ * EchoForm: landing page preview.
  *
  * Read-only view of one saved landing page, including its connected banner.
  */
@@ -696,7 +696,7 @@ function initLandingPreviewPage() {
 
   renderLandingPreview();
 
-  window.addEventListener("advantage:theme-change", () => {
+  window.addEventListener("echoform:theme-change", () => {
     state.meta = normalizeMeta(state.asset);
     renderHero();
   });

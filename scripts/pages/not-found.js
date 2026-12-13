@@ -1,5 +1,5 @@
 /**
- * AdVantage: page not found.
+ * EchoForm: page not found.
  *
  * Loads the shared navbar and footer. The page itself is static.
  */

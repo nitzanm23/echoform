@@ -1,5 +1,5 @@
 /**
- * AdVantage: workspace shell.
+ * EchoForm: workspace shell.
  *
  * Shared additions for every page: a skip link, accessible dialogs, the workspace breadcrumb, the
  * campaign workflow guide, the dashboard "continue" card, and a warning when another tab changes

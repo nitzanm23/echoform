@@ -1,5 +1,5 @@
 /**
- * AdVantage: home page studio.
+ * EchoForm: home page studio.
  *
  * Starts the template showcase and the template gallery on the home page.
  */

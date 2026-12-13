@@ -1,5 +1,5 @@
 /**
- * AdVantage: campaign tests.
+ * EchoForm: campaign tests.
  *
  * Campaign dates and validation, per-user data, unique names and slugs, duplicates, deletes, and
  * the workflow.

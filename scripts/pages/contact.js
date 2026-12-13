@@ -1,5 +1,5 @@
 /**
- * AdVantage: contact page.
+ * EchoForm: contact page.
  *
  * Validates the contact form and shows demo feedback (no message is sent), and lets a topic card
  * fill in the form's topic.

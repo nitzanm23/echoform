@@ -1,5 +1,5 @@
 /**
- * AdVantage: help center.
+ * EchoForm: help center.
  *
  * Searches the help categories as you type, runs the accordion, and scrolls to a section from the
  * quick links.

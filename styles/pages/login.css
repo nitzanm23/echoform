@@ -1,5 +1,5 @@
 /**
- * AdVantage: login page.
+ * EchoForm: login page.
  *
  * The two auth forms and the switch between them, the brand panel, validation states, and the
  * dialogs.
@@ -279,7 +279,6 @@
 .auth__visual-logo {
   width: min(180px, 55vw);
   margin-bottom: var(--space-lg);
-  filter: brightness(0) invert(1);
 }
 
 .auth__visual-title {

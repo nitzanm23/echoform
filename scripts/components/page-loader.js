@@ -1,5 +1,5 @@
 /**
- * AdVantage: opening loader.
+ * EchoForm: opening loader.
  *
  * Shows the logo overlay while a page starts, then reveals the app and fires PAGE_LOADED_EVENT so
  * page scripts can start their animations.
@@ -14,7 +14,7 @@ import { getElement, runWhenDomReady } from "../utils/dom.js";
  *
  * @type {string}
  */
-export const PAGE_LOADED_EVENT = "advantage:page-loaded";
+export const PAGE_LOADED_EVENT = "echoform:page-loaded";
 
 // --- State ---
 /**

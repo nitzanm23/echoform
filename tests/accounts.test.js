@@ -1,5 +1,5 @@
 /**
- * AdVantage: account tests.
+ * EchoForm: account tests.
  *
  * Registration with salted hashes, validation, login and 24-hour sessions, logout, and password
  * reset.

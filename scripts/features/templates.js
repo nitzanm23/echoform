@@ -1,5 +1,5 @@
 /**
- * AdVantage: template presets.
+ * EchoForm: template presets.
  *
  * The three starting points (product launch, seasonal offer, event invitation) and the builder that
  * turns one into a linked landing page, newsletter, and banner.

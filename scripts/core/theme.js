@@ -1,8 +1,8 @@
 /**
- * AdVantage: light and dark theme.
+ * EchoForm: light and dark theme.
  *
  * Applies the saved theme (or the system preference) to <html data-theme>, keeps the navbar toggle
- * in sync, and announces changes with an "advantage:theme-change" event.
+ * in sync, and announces changes with an "echoform:theme-change" event.
  */
 
 import { DEFAULTS, STORAGE_KEYS } from "./config.js";
@@ -84,7 +84,7 @@ export function getInitialTheme() {
 }
 
 /**
- * Sets the theme on <html>, saves it, updates the toggle, and fires advantage:theme-change. An
+ * Sets the theme on <html>, saves it, updates the toggle, and fires echoform:theme-change. An
  * unknown theme falls back to light.
  *
  * @param {string} theme
@@ -102,7 +102,7 @@ export function applyTheme(theme) {
   updateThemeToggleUI(resolvedTheme);
 
   window.dispatchEvent(
-    new CustomEvent("advantage:theme-change", {
+    new CustomEvent("echoform:theme-change", {
       detail: {
         theme: resolvedTheme,
       },

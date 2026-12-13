@@ -1,5 +1,5 @@
 /**
- * AdVantage: campaign page.
+ * EchoForm: campaign page.
  *
  * One campaign and its assets: create, rename, and delete landing pages, newsletters, and banners,
  * and open their editors and previews.

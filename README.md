@@ -2,14 +2,14 @@
 
 <div align="center">
 
-  <img src="./assets/logos/logo.svg" alt="AdVantage logo" width="420" />
+  <img src="./assets/logos/logo.svg" alt="EchoForm logo" width="420" />
 
-  <h1>📣 AdVantage</h1>
+  <h1>📣 EchoForm</h1>
 
   <h3>A campaign workspace for landing pages, newsletters, and banners, built with vanilla JavaScript.</h3>
 
   <p>
-    <a href="https://nitzanm23.github.io/advantage/">
+    <a href="https://nitzanm23.github.io/echoform/">
       <img src="https://img.shields.io/badge/🌐_Live_Demo-Visit-4CAF50?style=for-the-badge" alt="Open the live demo" />
     </a>
   </p>
@@ -19,26 +19,26 @@
     <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white" alt="CSS3" />
     <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript" />
     <img src="https://img.shields.io/badge/Tests-node%3Atest-339933?logo=nodedotjs&logoColor=white" alt="Tested with node:test" />
-    <a href="https://github.com/nitzanm23/advantage/actions/workflows/ci.yml">
-      <img src="https://github.com/nitzanm23/advantage/actions/workflows/ci.yml/badge.svg" alt="CI status" />
+    <a href="https://github.com/nitzanm23/echoform/actions/workflows/ci.yml">
+      <img src="https://github.com/nitzanm23/echoform/actions/workflows/ci.yml/badge.svg" alt="CI status" />
     </a>
   </p>
 
 </div>
 
 <p align="center">
-  <img src="./docs/demo.gif" alt="AdVantage demo on desktop: the home page showcase, opening the sample workspace, the campaign workflow, and editing a landing page headline with a live preview" width="100%" />
+  <img src="./docs/demo.gif" alt="EchoForm demo on desktop: the home page showcase, opening the sample workspace, the campaign workflow, and editing a landing page headline with a live preview" width="100%" />
 </p>
 
 ---
 
 ## 🎯 Overview
 
-**AdVantage** is a campaign workspace in the browser. One campaign holds a landing page, a newsletter, and a banner that tell the same story: you edit each one with a live preview, link them together, review them, and export the campaign as a standalone HTML file.
+**EchoForm** is a campaign workspace in the browser. One campaign holds a landing page, a newsletter, and a banner that tell the same story: you edit each one with a live preview, link them together, review them, and export the campaign as a standalone HTML file.
 
 It is the largest of my projects so far: 25 pages, accounts, a full create-edit-preview workflow, and 37 automated tests. There is no framework and no build step. Every page is plain HTML, CSS, and ES modules.
 
-> **Scope:** A frontend demo with no server. Accounts, campaigns, and images are saved in your own browser (`localStorage`), nothing is sent anywhere, and the password reset is a local demonstration without email. AdVantage is a fictional brand, so its pricing, roadmap, AI safety page, and team are product concepts.
+> **Scope:** A frontend demo with no server. Accounts, campaigns, and images are saved in your own browser (`localStorage`), nothing is sent anywhere, and the password reset is a local demonstration without email. EchoForm is a fictional brand, so its pricing, roadmap, AI safety page, and team are product concepts.
 
 ---
 
@@ -68,7 +68,7 @@ It is the largest of my projects so far: 25 pages, accounts, a full create-edit-
 
 - **Local accounts with real hashing:** Passwords are hashed with SHA-256 and a random 16-byte salt from the Web Crypto API. Only the salt and hash are saved. Sessions expire after 24 hours, and an auth guard checks the session before a workspace page renders. The Security page explains why a real product would verify passwords on a server instead.
 - **Linked data that stays linked:** Duplicating a campaign, restoring a backup, or using a template gives every asset a new id, and one helper (`remapAssetLinks`) repoints the newsletter button and the landing page banner to the new copies.
-- **Defensive storage:** One module owns `localStorage`. Corrupt or tampered data throws a clear error instead of being overwritten, a full quota says that nothing was saved, and keys follow the `advantage:<name>:v1` convention because my projects share one GitHub Pages origin. Clearing data removes only AdVantage's own keys.
+- **Defensive storage:** One module owns `localStorage`. Corrupt or tampered data throws a clear error instead of being overwritten, a full quota says that nothing was saved, and keys follow the `echoform:<name>:v1` convention because my projects share one GitHub Pages origin. Clearing data removes only EchoForm's own keys.
 - **User content is never trusted:** The DOM is built with text, not HTML. Every saved URL passes `safeUrl` (no `javascript:` or SVG data URLs), metadata is copied without `__proto__` keys, uploaded images are checked and resized to 1280 px WebP, and the HTML export escapes every value.
 - **Accessible by default:** One `<h1>` per page, labelled landmarks, a skip link, native dialogs with focus handling, and `inert` content while the opening loader shows. The public pages score 100 in Lighthouse Accessibility.
 - **Self-hosted, small assets:** Fonts come from `vendor/fonts` (74 KB), and the 67 icons in use are one SVG sprite (9 KB gzipped) instead of a whole icon font from a CDN.
@@ -112,7 +112,7 @@ npm test
 | File                      | What it checks                                                                                                                     |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `tests/accounts.test.js`  | Salted hashes, field validation, duplicates, login, session expiry and tampering, password reset                                   |
-| `tests/storage.test.js`   | Key convention, corrupt data, a full quota, clearing only AdVantage's keys                                                         |
+| `tests/storage.test.js`   | Key convention, corrupt data, a full quota, clearing only EchoForm's keys                                                         |
 | `tests/campaigns.test.js` | Campaign dates, per-user isolation, asset names and slugs, duplicate, delete, workflow steps                                       |
 | `tests/backup.test.js`    | Template campaigns, backup and restore with new ids and intact links, malicious backup files                                       |
 | `tests/safety.test.js`    | URL filtering, metadata cleaning, escaping in the HTML export, WCAG contrast math                                                  |
@@ -137,7 +137,7 @@ The tests run the real modules in Node with an in-memory `localStorage` (`tests/
 ## 📁 Project Structure
 
 ```text
-advantage/
+echoform/
 ├── *.html                # 25 pages: public site, login, workspace, editors, previews, 404
 ├── manifest.webmanifest  # home screen name, colors, and icons (install as an app)
 ├── sitemap.xml           # page list for search engines, linked from the root robots.txt
@@ -196,8 +196,8 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): the test 
 
 <table>
   <tr>
-    <td width="64%" valign="top"><img src="./docs/screenshots/desktop.png" alt="AdVantage home page on desktop: the campaign studio hero with a live sample of a template" width="100%" /></td>
-    <td width="18%" valign="top"><img src="./docs/screenshots/mobile.png" alt="AdVantage home page on mobile" width="100%" /></td>
+    <td width="64%" valign="top"><img src="./docs/screenshots/desktop.png" alt="EchoForm home page on desktop: the campaign studio hero with a live sample of a template" width="100%" /></td>
+    <td width="18%" valign="top"><img src="./docs/screenshots/mobile.png" alt="EchoForm home page on mobile" width="100%" /></td>
     <td width="18%" valign="top"><img src="./docs/screenshots/mobile-campaign.png" alt="Campaign page on mobile with its assets summary" width="100%" /></td>
   </tr>
 </table>
@@ -233,7 +233,7 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): the test 
 
 ## 🙏 Credits & License
 
-- **Artwork:** The logo is my own design. The three template artworks and the AI safety diagram were generated with AI for this project.
+- **Artwork:** The logo, the mark, and the app icons are my own design. The three template artworks and the AI safety diagram were generated with AI for this project.
 - **Team avatars:** [Notionists](https://www.dicebear.com/styles/notionists/) by Zoish, released under CC0 1.0 and generated with DiceBear. The team they illustrate is fictional.
 - **Fonts & icons:** Poppins (OFL 1.1), Roboto Slab (Apache 2.0), and Boxicons (MIT). License files, including the Notionists license, are in `vendor/`.
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.

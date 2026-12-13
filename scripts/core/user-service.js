@@ -1,5 +1,5 @@
 /**
- * AdVantage: accounts.
+ * EchoForm: accounts.
  *
  * Register, log in, log out, and reset a password in this local demo. Passwords are validated,
  * salted, and hashed with SHA-256. Only the hash is saved.

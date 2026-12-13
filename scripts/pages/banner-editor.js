@@ -1,5 +1,5 @@
 /**
- * AdVantage: banner editor.
+ * EchoForm: banner editor.
  *
  * Edits one banner: text, button, background color or uploaded image, orientation, and placements,
  * with a live preview. Saves a draft or marks the banner ready.

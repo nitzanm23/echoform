@@ -1,5 +1,5 @@
 /**
- * AdVantage: page access guard.
+ * EchoForm: page access guard.
  *
  * Runs at the top of each page script: workspace pages send signed-out visitors to the login page,
  * and guest-only pages (login) send signed-in users to the dashboard.

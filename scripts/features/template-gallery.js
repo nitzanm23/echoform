@@ -1,5 +1,5 @@
 /**
- * AdVantage: template gallery.
+ * EchoForm: template gallery.
  *
  * Renders a card for each template with covers of its three assets, and calls back when a template
  * is previewed.

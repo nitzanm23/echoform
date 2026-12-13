@@ -1,5 +1,5 @@
 /**
- * AdVantage: shared navbar.
+ * EchoForm: shared navbar.
  *
  * Loads components/navbar.html into every page and handles the signed-in and signed-out links, the
  * mobile menu, the active link, the scrolled state, the theme toggle, and logout.

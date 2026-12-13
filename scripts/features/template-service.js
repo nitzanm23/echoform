@@ -1,5 +1,5 @@
 /**
- * AdVantage: create from a template.
+ * EchoForm: create from a template.
  *
  * Creates a draft campaign from a template in one storage write, with the template artwork embedded
  * so later exports do not depend on this site.
@@ -46,7 +46,7 @@ export async function createTemplateCampaign(
   restoreBackup(
     state,
     JSON.stringify({
-      format: "advantage-workspace",
+      format: "echoform-workspace",
       version: 1,
       campaigns: [campaign],
     }),

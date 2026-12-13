@@ -1,5 +1,5 @@
 /**
- * AdVantage: HTML export.
+ * EchoForm: HTML export.
  *
  * Turns a campaign into one standalone HTML file. Every value is escaped, colors are checked
  * against a hex pattern, and URLs pass through safeUrl.

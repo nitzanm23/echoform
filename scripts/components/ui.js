@@ -1,5 +1,5 @@
 /**
- * AdVantage: UI primitives.
+ * EchoForm: UI primitives.
  *
  * Small DOM helpers shared by the workspace: elements built with text only (never HTML), toast
  * notifications, and dialog focus handling.

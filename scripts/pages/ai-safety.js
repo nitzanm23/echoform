@@ -1,5 +1,5 @@
 /**
- * AdVantage: AI safety page.
+ * EchoForm: AI safety page.
  *
  * Shows a welcome line for signed-in users and reveals sections on scroll.
  */

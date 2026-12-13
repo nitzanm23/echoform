@@ -1,6 +1,6 @@
 {
-  "name": "AdVantage",
-  "short_name": "AdVantage",
+  "name": "EchoForm",
+  "short_name": "EchoForm",
   "description": "A campaign workspace demo for landing pages, newsletters, and banners.",
   "start_url": "./",
   "scope": "./",

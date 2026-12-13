@@ -1,5 +1,5 @@
 /**
- * AdVantage: security page.
+ * EchoForm: security page.
  *
  * Reveals the page sections as they scroll into view.
  */

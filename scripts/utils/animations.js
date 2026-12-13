@@ -1,5 +1,5 @@
 /**
- * AdVantage: scroll reveal.
+ * EchoForm: scroll reveal.
  *
  * Fades sections in as they scroll into view with one IntersectionObserver. With reduced motion,
  * everything is shown at once.

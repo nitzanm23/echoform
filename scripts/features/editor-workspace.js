@@ -1,5 +1,5 @@
 /**
- * AdVantage: editor workspace.
+ * EchoForm: editor workspace.
  *
  * Shared editor tools: Setup, Content, and Design tabs, the preview size switcher (fit, desktop,
  * tablet, mobile), the expanded preview, and a contrast warning for the text and background colors.
@@ -285,7 +285,7 @@ export function initEditorWorkspace(form, type) {
     if (
       event.source !== frame.contentWindow ||
       event.data?.token !== previewToken ||
-      event.data?.type !== "advantage:preview-size"
+      event.data?.type !== "echoform:preview-size"
     )
       return;
     const height = event.data.height;
@@ -389,7 +389,7 @@ export function initEditorWorkspace(form, type) {
     }
     const nonce = crypto.randomUUID().replaceAll("-", "");
     const base = new URL("./", location.href).href;
-    const measure = `const send=()=>parent.postMessage({type:'advantage:preview-size',token:${JSON.stringify(previewToken)},height:document.body.scrollHeight+32},'*');new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();`;
+    const measure = `const send=()=>parent.postMessage({type:'echoform:preview-size',token:${JSON.stringify(previewToken)},height:document.body.scrollHeight+32},'*');new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();`;
     frame.srcdoc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline' ${location.origin}; img-src data: https: http:; font-src ${location.origin}; connect-src 'none'; form-action 'none'; base-uri ${location.origin}"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${base}"><style>${css}</style><style>html,body{margin:0;min-height:0;background:#fff;color:#172033}body{padding:16px;display:flow-root;overflow-wrap:anywhere;font:16px/1.6 system-ui,sans-serif;overflow-x:hidden}.landing-preview,.newsletter-preview,.banner-preview{margin:0 auto;max-width:100%;box-shadow:none}.fade-section{opacity:1;transform:none}h1,h2,h3{font-family:system-ui,sans-serif;text-shadow:none}button{pointer-events:none}.landing-preview__services,.landing-preview__testimonials{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.landing-preview__services,.landing-preview__testimonials{grid-template-columns:1fr}.landing-preview__hero{padding:28px 16px}.landing-preview__hero h2{font-size:30px}}[hidden]{display:none!important}</style></head><body>${clone.outerHTML}<script nonce="${nonce}">${measure}</script></body></html>`;
     scale();
   };

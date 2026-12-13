@@ -1,5 +1,5 @@
 /**
- * AdVantage: campaigns page.
+ * EchoForm: campaigns page.
  *
  * Lists the user's campaigns with search and status filters, and creates, edits, duplicates,
  * renews, and deletes them.

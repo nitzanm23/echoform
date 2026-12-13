@@ -1,5 +1,5 @@
 /**
- * AdVantage: home page showcase.
+ * EchoForm: home page showcase.
  *
  * The interactive sample on the home and templates pages: tabs switch between the landing page,
  * newsletter, and banner of a template, and a select switches the template.

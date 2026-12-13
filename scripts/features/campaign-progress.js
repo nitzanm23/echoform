@@ -1,5 +1,5 @@
 /**
- * AdVantage: campaign workflow.
+ * EchoForm: campaign workflow.
  *
  * Works out the four workflow steps of a campaign (plan, build, review, export) from its saved
  * data. It describes local progress only, not real delivery.

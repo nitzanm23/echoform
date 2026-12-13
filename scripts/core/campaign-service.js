@@ -1,5 +1,5 @@
 /**
- * AdVantage: campaigns and assets.
+ * EchoForm: campaigns and assets.
  *
  * Create, update, duplicate, renew, and delete campaigns and their assets for the signed-in user.
  * Every change is validated, then written to storage in one save.

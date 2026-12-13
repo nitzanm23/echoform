@@ -1,5 +1,5 @@
 /**
- * AdVantage: template and backup tests.
+ * EchoForm: template and backup tests.
  *
  * Templates that build linked assets, new drafts from a template, and restoring backups safely.
  */
@@ -89,18 +89,18 @@ test("a backup restores every campaign as a new draft with links intact", async 
   );
 });
 
-test("restore rejects files that are not AdVantage backups or try to pollute objects", async () => {
+test("restore rejects files that are not EchoForm backups or try to pollute objects", async () => {
   const state = await signedInWorkspace();
   const backup = (campaigns, extra = {}) =>
     JSON.stringify({
-      format: "advantage-workspace",
+      format: "echoform-workspace",
       version: 1,
       campaigns,
       ...extra,
     });
   const assets = { landingPages: [], newsletters: [], banners: [] };
 
-  assert.throws(() => restoreBackup(state, "{}"), /AdVantage version 1 backup/);
+  assert.throws(() => restoreBackup(state, "{}"), /EchoForm version 1 backup/);
   assert.throws(
     () => restoreBackup(state, backup([], { version: 2 })),
     /version 1 backup/,
@@ -113,7 +113,7 @@ test("restore rejects files that are not AdVantage backups or try to pollute obj
     () =>
       restoreBackup(
         state,
-        '{"format":"advantage-workspace","__proto__":{"admin":true}}',
+        '{"format":"echoform-workspace","__proto__":{"admin":true}}',
       ),
     /Unsupported backup property/,
   );

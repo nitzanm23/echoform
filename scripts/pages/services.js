@@ -1,5 +1,5 @@
 /**
- * AdVantage: services page.
+ * EchoForm: services page.
  *
  * Shows a welcome line for signed-in users, sends the calls to action to the right page, and
  * reveals sections on scroll.
@@ -94,7 +94,7 @@ function renderUserPersonalization() {
   userLine.replaceChildren(
     "Welcome back, ",
     name,
-    ". Explore what you can build with AdVantage.",
+    ". Explore what you can build with EchoForm.",
   );
 }
 

@@ -1,5 +1,5 @@
 /**
- * AdVantage: FAQ page.
+ * EchoForm: FAQ page.
  *
  * An accessible accordion (aria-expanded, one panel per question), plus sections revealed on
  * scroll.

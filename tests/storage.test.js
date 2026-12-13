@@ -1,5 +1,5 @@
 /**
- * AdVantage: storage tests.
+ * EchoForm: storage tests.
  *
  * The storage key convention, an empty browser, corrupt data, a full quota, and clearing only this
  * project's data.
@@ -20,7 +20,7 @@ beforeEach(resetStorage);
 test("keys follow the name:key:version convention and never collide", () => {
   const keys = Object.values(STORAGE_KEYS);
   assert.equal(new Set(keys).size, keys.length);
-  for (const key of keys) assert.match(key, /^advantage:[a-z]+:v1$/);
+  for (const key of keys) assert.match(key, /^echoform:[a-z]+:v1$/);
 });
 
 test("an empty browser starts with no users", () => {
@@ -58,7 +58,7 @@ test("a full storage quota reports that nothing was saved", () => {
   }
 });
 
-test("clearing AdVantage data keeps the data of other projects on the same origin", () => {
+test("clearing EchoForm data keeps the data of other projects on the same origin", () => {
   for (const key of Object.values(STORAGE_KEYS)) {
     localStorage.setItem(key, "x");
     sessionStorage.setItem(key, "x");

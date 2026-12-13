@@ -1,5 +1,5 @@
 /**
- * AdVantage: banner preview.
+ * EchoForm: banner preview.
  *
  * Read-only view of one saved banner, with its orientation, background, text, button, and
  * placements.

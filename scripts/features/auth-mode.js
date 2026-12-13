@@ -1,5 +1,5 @@
 /**
- * AdVantage: login and sign-up switch.
+ * EchoForm: login and sign-up switch.
  *
  * Switches the login page between its two forms, keeps the hidden form inert, and moves focus to
  * the visible one. The animation lives in login.css.
@@ -55,8 +55,8 @@ export function switchAuthMode(
   if (status)
     status.textContent = register ? "Create account form" : "Sign in form";
   document.title = register
-    ? "Create Account | AdVantage"
-    : "Login | AdVantage";
+    ? "Create Account | EchoForm"
+    : "Login | EchoForm";
   if (updateUrl) {
     const url = new URL(window.location.href);
     if (register) url.searchParams.set("mode", "signup");

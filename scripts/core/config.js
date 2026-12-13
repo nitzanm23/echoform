@@ -1,5 +1,5 @@
 /**
- * AdVantage: settings.
+ * EchoForm: settings.
  *
  * App name and version, storage keys, page routes, defaults, and validation patterns, in one place.
  * Every object is deep-frozen so no script can change it at runtime.
@@ -35,7 +35,7 @@ function deepFreeze(object) {
  * }>}
  */
 export const ENV = deepFreeze({
-  APP_NAME: "AdVantage",
+  APP_NAME: "EchoForm",
   MODE: "demo",
 });
 
@@ -58,7 +58,7 @@ export const APP_CONSTANTS = deepFreeze({
 // --- Storage Keys ---
 // The site shares its origin (nitzanm23.github.io) with other projects, so every key is prefixed
 // with the project name and ends in a version: bump v1 if the saved shape changes.
-const STORAGE_NAMESPACE = "advantage";
+const STORAGE_NAMESPACE = "echoform";
 const STORAGE_VERSION = "v1";
 
 /**

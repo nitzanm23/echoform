@@ -1,5 +1,5 @@
 /**
- * AdVantage: workspace tools.
+ * EchoForm: workspace tools.
  *
  * The "Workspace tools" panel on workspace pages: download a JSON backup, restore one, and export a
  * campaign as HTML.
@@ -64,7 +64,7 @@ function init() {
   panel.querySelector("[data-backup]").addEventListener("click", () => {
     try {
       downloadFile(
-        `advantage-backup-${new Date().toISOString().slice(0, 10)}.json`,
+        `echoform-backup-${new Date().toISOString().slice(0, 10)}.json`,
         createBackup(appState),
       );
       status.textContent = "Backup downloaded. Keep it somewhere safe.";

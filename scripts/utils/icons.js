@@ -1,5 +1,5 @@
 /**
- * AdVantage: icons.
+ * EchoForm: icons.
  *
  * Every icon is a symbol in one SVG sprite (assets/icons/icons.svg, built from Boxicons). Icons are
  * decorative: the button or link around them carries the accessible name.

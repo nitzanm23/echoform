@@ -1,5 +1,5 @@
 /**
- * AdVantage: pricing page.
+ * EchoForm: pricing page.
  *
  * Sends the plan buttons to the workspace or the login page, and reveals sections on scroll.
  */

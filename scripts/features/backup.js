@@ -1,5 +1,5 @@
 /**
- * AdVantage: backup and restore.
+ * EchoForm: backup and restore.
  *
  * Exports the signed-in user's campaigns as JSON and restores them. A restore validates every
  * field, gives each campaign and asset a new id, and keeps the links between assets.
@@ -20,7 +20,7 @@ export function createBackup(state) {
   if (!state.connectedUser) throw new Error("Sign in first.");
   return JSON.stringify(
     {
-      format: "advantage-workspace",
+      format: "echoform-workspace",
       version: 1,
       exportedAt: new Date().toISOString(),
       campaigns: state.getCampaigns(),
@@ -45,12 +45,12 @@ export function restoreBackup(state, text) {
     return value;
   });
   if (
-    data?.format !== "advantage-workspace" ||
+    data?.format !== "echoform-workspace" ||
     data.version !== 1 ||
     !Array.isArray(data.campaigns) ||
     data.campaigns.length > 100
   )
-    throw new Error("Choose an AdVantage version 1 backup.");
+    throw new Error("Choose an EchoForm version 1 backup.");
   const users = loadUsersFromStorage();
   const user = users.find((item) => item.id === state.connectedUser.id);
   if (!user) throw new Error("Sign in again.");
