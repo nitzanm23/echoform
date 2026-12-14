@@ -54,9 +54,7 @@ export function switchAuthMode(
   const status = root.querySelector("#auth-mode-status");
   if (status)
     status.textContent = register ? "Create account form" : "Sign in form";
-  document.title = register
-    ? "Create Account | EchoForm"
-    : "Login | EchoForm";
+  document.title = register ? "Create Account | EchoForm" : "Login | EchoForm";
   if (updateUrl) {
     const url = new URL(window.location.href);
     if (register) url.searchParams.set("mode", "signup");

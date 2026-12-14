@@ -112,7 +112,7 @@ npm test
 | File                      | What it checks                                                                                                                     |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `tests/accounts.test.js`  | Salted hashes, field validation, duplicates, login, session expiry and tampering, password reset                                   |
-| `tests/storage.test.js`   | Key convention, corrupt data, a full quota, clearing only EchoForm's keys                                                         |
+| `tests/storage.test.js`   | Key convention, corrupt data, a full quota, clearing only EchoForm's keys                                                          |
 | `tests/campaigns.test.js` | Campaign dates, per-user isolation, asset names and slugs, duplicate, delete, workflow steps                                       |
 | `tests/backup.test.js`    | Template campaigns, backup and restore with new ids and intact links, malicious backup files                                       |
 | `tests/safety.test.js`    | URL filtering, metadata cleaning, escaping in the HTML export, WCAG contrast math                                                  |
