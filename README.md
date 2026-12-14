@@ -30,7 +30,7 @@
 </div>
 
 <p align="center">
-  <img src="./docs/demo.gif" alt="EchoForm demo on desktop: the home page showcase, opening the sample workspace, the campaign workflow, and editing a landing page headline with a live preview" width="100%" />
+  <img src="./docs/demo.gif" alt="EchoForm demo on desktop: the home page showcase, opening the sample workspace, the campaign workflow, and editing a landing page headline with a live preview" width="640" />
 </p>
 
 ---
