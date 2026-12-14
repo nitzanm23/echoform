@@ -130,7 +130,7 @@ The tests run the real modules in Node with an in-memory `localStorage` (`tests/
 - **Node.js 22 `node:test`:** unit and site tests, no dependencies
 - **Poppins and Roboto Slab:** self-hosted fonts in `vendor/fonts/`
 - **Boxicons 2.1.4:** 67 icons in one SVG sprite (`assets/icons/icons.svg`)
-- **GitHub Actions:** tests, HTML validation, Lighthouse CI, and GitHub Pages deployment
+- **GitHub Actions:** Prettier check, tests, HTML validation, Lighthouse CI, and GitHub Pages deployment
 
 ---
 
@@ -188,7 +188,7 @@ npm test
 
 ### CI & deployment
 
-Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): the test suite, `html-validate` on every page, and Lighthouse CI on the home, templates, login, and security pages, which fails the run if Accessibility, Best Practices, or SEO drop below 95. Pushes to `main` that pass are deployed to GitHub Pages, publishing only the files the browser needs (no tests or docs). Dependabot opens one grouped update a month for the workflow's actions.
+Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): a Prettier check, the test suite, `html-validate` on every page, and Lighthouse CI on the home, templates, login, and security pages, which fails the run if Accessibility, Best Practices, or SEO drop below 95. Pushes to `main` that pass are deployed to GitHub Pages, publishing only the files the browser needs (no tests or docs). Dependabot opens one grouped update a month for the workflow's actions.
 
 ---
 
