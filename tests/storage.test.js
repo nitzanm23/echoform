@@ -63,8 +63,8 @@ test("clearing EchoForm data keeps the data of other projects on the same origin
     localStorage.setItem(key, "x");
     sessionStorage.setItem(key, "x");
   }
-  localStorage.setItem("bingo-game:v1", "keep");
-  localStorage.setItem("battleship-game:v1", "keep");
+  localStorage.setItem("dabline:game:v1", "keep");
+  localStorage.setItem("fogfleet:game:v1", "keep");
 
   clearAppStorage();
 
@@ -72,6 +72,6 @@ test("clearing EchoForm data keeps the data of other projects on the same origin
     assert.equal(localStorage.getItem(key), null);
     assert.equal(sessionStorage.getItem(key), null);
   }
-  assert.equal(localStorage.getItem("bingo-game:v1"), "keep");
-  assert.equal(localStorage.getItem("battleship-game:v1"), "keep");
+  assert.equal(localStorage.getItem("dabline:game:v1"), "keep");
+  assert.equal(localStorage.getItem("fogfleet:game:v1"), "keep");
 });
