@@ -39,6 +39,11 @@ html[data-theme="dark"] .template-page {
   color: var(--color-link);
   text-transform: uppercase;
 }
+/* The tilted frame behind the hero's demo may lean past the window's edge on narrow screens,
+   so the page clips it there instead of scrolling sideways */
+.home-page {
+  overflow-x: clip;
+}
 .studio-hero {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);

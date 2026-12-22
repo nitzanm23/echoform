@@ -1009,7 +1009,8 @@ html[data-theme="dark"]
   border-color: var(--color-border-soft);
 }
 
-@media (max-width: 900px) {
+/* The folded menu, from the same width as navbar.css */
+@media (max-width: 1080px) {
   #navbar .navbar__links {
     background: var(--color-surface);
     border: 1px solid var(--color-border-soft);

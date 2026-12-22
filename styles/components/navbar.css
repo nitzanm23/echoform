@@ -161,6 +161,7 @@ html[data-theme="dark"] .navbar__brand:focus-visible .navbar__logo {
   font-weight: var(--font-weight-semibold);
   line-height: 1;
   text-decoration: none;
+  white-space: nowrap;
   transition:
     transform var(--transition-fast),
     box-shadow var(--transition-fast),
@@ -277,7 +278,9 @@ html[data-theme="dark"] .navbar__brand:focus-visible .navbar__logo {
 }
 
 /* ========== RESPONSIVE DESIGN ========== */
-@media (max-width: 900px) {
+/* The links fold into the menu where all six, the theme toggle and Login / Sign Up stop
+   fitting on one line. Keep in step with the navbar block in product.css. */
+@media (max-width: 1080px) {
   .navbar {
     min-height: var(--layout-navbar-height-mobile);
     padding-inline: var(--space-md);
