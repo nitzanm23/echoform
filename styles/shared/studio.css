@@ -40,7 +40,7 @@ html[data-theme="dark"] .template-page {
   text-transform: uppercase;
 }
 /* The tilted frame behind the hero's demo may lean past the window's edge on narrow screens,
-   so the page clips it there instead of scrolling sideways */
+   so the page clips it there instead of scrolling sideways. */
 .home-page {
   overflow-x: clip;
 }
@@ -424,7 +424,7 @@ html[data-theme="dark"] .template-page {
 }
 
 /* ========== TEMPLATE GALLERY ========== */
-/* Template collection. */
+/* The template collection. */
 .studio-template-section {
   padding: 44px 0 70px;
   border-top: 1px solid var(--studio-line);

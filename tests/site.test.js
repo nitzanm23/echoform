@@ -24,7 +24,7 @@ const symbols = new Set(
 function scriptFiles(dir = "scripts") {
   return readdirSync(resolve(root, dir), { withFileTypes: true }).flatMap(
     (entry) =>
-      // Hidden system files such as macOS .DS_Store are not project files
+      // Hidden system files such as macOS .DS_Store are not project files.
       entry.name.startsWith(".")
         ? []
         : entry.isDirectory()
@@ -37,7 +37,7 @@ test("every local file a page or component links to exists", () => {
   for (const file of [...pages, ...components]) {
     for (const [, url] of read(file).matchAll(/\b(?:href|src)="([^"]+)"/g)) {
       if (/^(?:https?:|mailto:|tel:|#|data:)/.test(url)) continue;
-      // 404.html sets <base href="/echoform/">, the site's root on GitHub Pages
+      // 404.html sets <base href="/echoform/">, the site's root on GitHub Pages.
       const path = url.split(/[?#]/)[0].replace(/^\/echoform\//, "./");
       assert.ok(
         existsSync(resolve(root, path)),

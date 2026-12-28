@@ -34,7 +34,7 @@ export function createEditorSession(form) {
     status.textContent = changed ? "Unsaved changes" : "All changes saved";
     status.classList.toggle("is-dirty", changed);
   }
-  // Set once the user agrees to leave, so the browser does not ask a second time
+  // Set once the user agrees to leave, so the browser does not ask a second time.
   let leaving = false;
   function beforeUnload(event) {
     if (leaving || !dirty()) return;
@@ -55,7 +55,7 @@ export function createEditorSession(form) {
     }).then((leave) => {
       if (!leave) return;
       leaving = true;
-      // Runs the original link or Back button, now without the warning
+      // Runs the original link or Back button, now without the warning.
       target.click();
     });
   }

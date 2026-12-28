@@ -224,7 +224,6 @@ function initEffects() {
   });
 }
 
-// --- Environment ---
 // --- Init ---
 /**
  * Sets up the welcome text, the links, smooth scrolling, and the home page effects.

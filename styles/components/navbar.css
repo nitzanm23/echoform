@@ -82,7 +82,7 @@ html[data-theme="dark"] .navbar__button:hover {
   filter: var(--drop-shadow-black);
 }
 
-/* The dark theme swaps in the logo with light lettering */
+/* The dark theme swaps in the logo with light lettering. */
 html[data-theme="dark"] .navbar__logo {
   content: url("../../assets/logos/logo-dark.svg");
 }

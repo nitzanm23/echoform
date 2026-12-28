@@ -110,7 +110,7 @@ select {
   outline-offset: 4px;
 }
 
-/* :where() keeps these defaults at zero specificity, so any component can restyle its fields */
+/* :where() keeps these defaults at zero specificity, so any component can restyle its fields. */
 :where(
   input:not([type="checkbox"], [type="radio"], [type="color"], [type="file"]),
   textarea,
@@ -123,7 +123,7 @@ select {
   color: var(--color-text-primary);
 }
 
-/* Zero specificity like the defaults above, so a component's own focus style wins */
+/* Zero specificity like the defaults above, so a component's own focus style wins. */
 :where(input, textarea, select):focus {
   border-color: var(--color-focus);
 }
@@ -749,7 +749,7 @@ html[data-theme="dark"]
 }
 
 /* ========== NOTIFICATIONS AND DIALOGS ========== */
-/* Toasts and dialogs, shared by the workspace pages */
+/* Toasts and dialogs, shared by the workspace pages. */
 .product-notifications {
   position: fixed;
   bottom: 24px;
@@ -1009,7 +1009,7 @@ html[data-theme="dark"]
   border-color: var(--color-border-soft);
 }
 
-/* The folded menu, from the same width as navbar.css */
+/* The folded menu, from the same width as navbar.css. */
 @media (max-width: 1080px) {
   #navbar .navbar__links {
     background: var(--color-surface);

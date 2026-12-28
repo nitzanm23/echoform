@@ -22,7 +22,7 @@
   color: var(--footer-text);
 }
 
-/* A soft light at the top edge ties the footer to the page above it */
+/* A soft light at the top edge ties the footer to the page above it. */
 .footer::before {
   content: "";
   position: absolute;
@@ -56,7 +56,7 @@
   border-radius: var(--radius-sm);
 }
 
-/* The dark footer uses the logo with light lettering (logo-dark.svg) */
+/* The dark footer uses the logo with light lettering (logo-dark.svg). */
 .footer__logo {
   width: auto;
   height: 52px;

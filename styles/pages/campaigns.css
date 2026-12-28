@@ -53,7 +53,7 @@
   line-height: var(--line-height-relaxed);
 }
 
-/* Search on its own row, with the two create buttons side by side below it */
+/* Search on its own row, with the two create buttons side by side below it. */
 .campaigns-hero__actions {
   display: grid;
   grid-template-columns: repeat(2, auto);

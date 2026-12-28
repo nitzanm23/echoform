@@ -17,7 +17,7 @@ body {
 }
 
 /* ========== DARK MODE FOUNDATION ========== */
-/* general */
+/* General. */
 html[data-theme="dark"] body {
   background: var(--gradient-app-background);
   color: var(--color-text-primary);
@@ -35,16 +35,16 @@ html[data-theme="dark"] .dark-btn-secondary:hover {
   background: var(--color-surface-raised);
 }
 
-/* general */
+/* General. */
 html[data-theme='dark'] .dark-card-background,
-/* campaigns page */
+/* Campaigns page. */
 html[data-theme='dark'] .campaigns-empty,
 html[data-theme='dark'] .campaign-card,
 html[data-theme='dark'] .campaigns-filter {
   background: var(--color-surface);
 }
 
-/* index page */
+/* Index page. */
 html[data-theme="dark"] .home-hero__title-gradient {
   background: linear-gradient(to bottom, #a3c4bc, #94b49f, #88a096);
   background-clip: text;
@@ -52,12 +52,12 @@ html[data-theme="dark"] .home-hero__title-gradient {
   -webkit-background-clip: text;
 }
 
-/* cookies page */
+/* Cookies page. */
 html[data-theme="dark"] .cookies-clear-btn:hover {
   color: #000000;
 }
 
-/* contact page */
+/* Contact page. */
 html[data-theme="dark"] .contact-thread__message--user {
   background: var(--color-surface-raised);
 }
@@ -66,59 +66,59 @@ html[data-theme="dark"] .contact-thread__message--reply {
   background: var(--color-primary-soft);
 }
 
-/* cookies page */
+/* Cookies page. */
 html[data-theme='dark'] .cookie-card,
-/* roadmap page */
+/* Roadmap page. */
 html[data-theme='dark'] .roadmap-card,
-/* dashboard page */
+/* Dashboard page. */
 html[data-theme='dark'] .kpi-card,
 html[data-theme='dark'] .dashboard-empty-state,
 html[data-theme='dark'] .dashboard-table__row,
-/* campaign page */
+/* Campaign page. */
 html[data-theme='dark'] .campaign-assets-section__empty,
-/* landing page editor & preview */
+/* Landing page editor and preview. */
 html[data-theme='dark'] .landing-preview,
 html[data-theme='dark'] .testimonial-card,
 html[data-theme='dark'] .campaign-asset-card,
-/* newsletter page editor & preview */
+/* Newsletter page editor and preview. */
 html[data-theme='dark'] .newsletter-preview {
   background: var(--color-surface-muted);
 }
 
-/* roadmap page */
+/* Roadmap page. */
 html[data-theme='dark'] .roadmap-card__tag,
-/* help center page */
+/* Help center page. */
 html[data-theme='dark'] .hc-illustration__rows span,
-/* dashboard page */
+/* Dashboard page. */
 html[data-theme='dark'] .dashboard-table__row:nth-child(even) {
   background: var(--color-surface-soft);
 }
 
-/* dashboard page */
+/* Dashboard page. */
 html[data-theme='dark'] .dashboard-status-pill--draft,
-/* campaigns page */
+/* Campaigns page. */
 html[data-theme='dark'] .campaign-card__status--draft,
-/* campaign page */
+/* Campaign page. */
 html[data-theme='dark'] .campaign-status-pill--draft,
-/* editor pages */
+/* Editor pages. */
 html[data-theme='dark'] .editor-status-pill--draft {
   background: rgb(251 191 36 / 60%);
   color: #6d2900;
 }
 
-/* dashboard page */
+/* Dashboard page. */
 html[data-theme='dark'] .dashboard-status-pill--upcoming,
-/* campaigns page */
+/* Campaigns page. */
 html[data-theme='dark'] .campaign-card__status--upcoming,
-/* campaign page */
+/* Campaign page. */
 html[data-theme='dark'] .campaign-status-pill--upcoming,
-/* editor pages */
+/* Editor pages. */
 html[data-theme='dark'] .editor-status-pill--scheduled {
   background: rgb(36 146 251 / 81%);
   color: #001347;
 }
 
-/* newsletter page editor & preview */
+/* Newsletter page editor and preview. */
 html[data-theme="dark"] .newsletter-preview__topbar,
 html[data-theme="dark"] .newsletter-preview__footer {
   background: var(--color-surface-soft);

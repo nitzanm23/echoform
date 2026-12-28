@@ -4,6 +4,7 @@
  * A centered message with the editorial heading style of the home page.
  */
 
+/* ========== PAGE ========== */
 .not-found-page {
   display: grid;
   min-height: 70vh;
