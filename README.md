@@ -164,7 +164,7 @@ echoform/
 ├── tests/                # node:test suites and the in-memory storage helper
 ├── vendor/               # self-hosted fonts and license files
 ├── docs/                 # README screenshots, demo GIF, signatures
-└── .github/              # CI workflow, Dependabot, html-validate and Lighthouse settings
+└── .github/              # CI workflow, Dependabot, html-validate, and Lighthouse settings
 ```
 
 ---

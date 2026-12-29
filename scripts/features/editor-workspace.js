@@ -152,7 +152,7 @@ export function initEditorWorkspace(form, type) {
     const note = element(
       "small",
       "editor-upload-hint",
-      "JPG, PNG, WebP or GIF · up to 2 MB. Images are resized for browser storage.",
+      "JPG, PNG, WebP, or GIF · up to 2 MB. Images are resized for browser storage.",
     );
     note.id = `${input.id}-hint`;
     input.setAttribute("aria-describedby", note.id);

@@ -13,7 +13,7 @@ export function validateImageFile(file) {
     !file ||
     !["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)
   ) {
-    throw new Error("Choose a JPG, PNG, WebP or GIF image.");
+    throw new Error("Choose a JPG, PNG, WebP, or GIF image.");
   }
   if (file.size > MAX_IMAGE_BYTES)
     throw new Error("Choose an image smaller than 2 MB.");
