@@ -54,7 +54,7 @@ jobs:
 
       # Serves the folder locally and runs Lighthouse 3 times on the home, templates, login, and
       # security pages (Chrome is preinstalled on GitHub's Ubuntu runners). The build fails if
-      # Accessibility, Best Practices or SEO drop below 95. Performance must reach 80 on the median
+      # Accessibility, Best Practices, or SEO drop below 95. Performance must reach 80 on the median
       # of the three runs, which leaves room for the home page's opening screen, and the JavaScript
       # each page loads must stay within its budget. Workspace pages need a signed-in browser, so
       # they are covered by the tests instead. The report link appears in the step log.
