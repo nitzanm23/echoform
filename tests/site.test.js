@@ -153,7 +153,7 @@ test("every local file the README links to exists", () => {
 });
 
 test("the editor preview frame loads stylesheets that exist", () => {
-  const source = read("scripts/features/editor-workspace.js");
+  const source = read("scripts/features/responsive-preview.js");
   const names = [
     ...source.matchAll(/"((?:base|shared|components|pages)\/[a-z-]+)"/g),
   ];
