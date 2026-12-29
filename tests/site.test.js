@@ -2,11 +2,12 @@
  * EchoForm: site tests.
  *
  * Static checks with no browser: local files, self-hosted assets, icons, page metadata, ARIA
- * references, indexing, and README links.
+ * references, indexing, README links, and the Content-Security-Policy.
  */
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -164,4 +165,28 @@ test("the editor preview frame loads stylesheets that exist", () => {
       `missing styles/${name}.css`,
     );
   }
+});
+
+test("every page has the same Content-Security-Policy, and it allows the preview's script", () => {
+  const policies = new Set(
+    pages.map((page) => {
+      const match = read(page).match(
+        /http-equiv="Content-Security-Policy"\s+content="([^"]+)"/,
+      );
+      assert.ok(match, `${page} has no Content-Security-Policy`);
+      return match[1];
+    }),
+  );
+  assert.equal(policies.size, 1, "the pages' policies differ");
+  const [policy] = policies;
+  assert.match(policy, /script-src 'self' 'sha256-[^']+'/);
+  assert.doesNotMatch(policy, /'unsafe-eval'|script-src[^;]*'unsafe-inline'/);
+  // The preview frame inherits this policy, so its one script must be allowed by its hash.
+  const source = read("scripts/features/responsive-preview.js");
+  const script = source.match(/export const MEASURE_SCRIPT =\s+"([^"]+)";/)[1];
+  const hash = createHash("sha256").update(script).digest("base64");
+  assert.ok(
+    policy.includes(`'sha256-${hash}'`),
+    "the pages' script hash does not match MEASURE_SCRIPT",
+  );
 });

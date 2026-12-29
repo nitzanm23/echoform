@@ -73,6 +73,7 @@ It is the largest of my projects so far: 25 pages, accounts, a full create-edit-
 - **Linked data that stays linked:** Duplicating a campaign, restoring a backup, or using a template gives every asset a new id, and one helper (`remapAssetLinks`) repoints the newsletter button and the landing page banner to the new copies.
 - **Defensive storage:** One module owns `localStorage`. Corrupt or tampered data throws a clear error instead of being overwritten, a full quota says that nothing was saved, and keys follow the `echoform:<name>:v1` convention because my projects share one GitHub Pages origin. Clearing data removes only EchoForm's own keys.
 - **User content is never trusted:** The DOM is built with text, not HTML. Every saved URL passes `safeUrl` (no `javascript:` or SVG data URLs), metadata is copied without `__proto__` keys, uploaded images are checked and resized to 1280 px WebP, and the HTML export escapes every value.
+- **A Content-Security-Policy on every page:** Scripts run only from the site itself, so even text that slipped past the checks above could not run as code. The live preview runs in a sandboxed frame that keeps this policy and adds its own: its one script, which reports the preview's height, is allowed by its SHA-256 hash, and a test checks the hash on every page.
 - **Accessible by default:** One `<h1>` per page, labelled landmarks, a skip link, native dialogs with focus handling, and `inert` content while the opening loader shows. The public pages score 100 in Lighthouse Accessibility.
 - **Self-hosted, small assets:** Fonts come from `vendor/fonts` (74 KB), and the 67 icons in use are one SVG sprite (9 KB gzipped) instead of a whole icon font from a CDN.
 
@@ -112,14 +113,14 @@ The project has **37 tests** written with Node's built-in test runner, so there 
 npm test
 ```
 
-| File                      | What it checks                                                                                                                     |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/accounts.test.js`  | Salted hashes, field validation, duplicates, login, session expiry and tampering, password reset                                   |
-| `tests/storage.test.js`   | Key convention, corrupt data, a full quota, clearing only EchoForm's keys                                                          |
-| `tests/campaigns.test.js` | Campaign dates, per-user isolation, asset names and slugs, duplicate, delete, workflow steps                                       |
-| `tests/backup.test.js`    | Template campaigns, backup and restore with new ids and intact links, malicious backup files                                       |
-| `tests/safety.test.js`    | URL filtering, metadata cleaning, escaping in the HTML export, WCAG contrast math                                                  |
-| `tests/site.test.js`      | Missing files, remote requests, icons, page metadata, one `<h1>`, unique ids, ARIA references, editor preview styles, README links |
+| File                      | What it checks                                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/accounts.test.js`  | Salted hashes, field validation, duplicates, login, session expiry and tampering, password reset                                 |
+| `tests/storage.test.js`   | Key convention, corrupt data, a full quota, clearing only EchoForm's keys                                                        |
+| `tests/campaigns.test.js` | Campaign dates, per-user isolation, asset names and slugs, duplicate, delete, workflow steps                                     |
+| `tests/backup.test.js`    | Template campaigns, backup and restore with new ids and intact links, malicious backup files                                     |
+| `tests/safety.test.js`    | URL filtering, metadata cleaning, escaping in the HTML export, WCAG contrast math                                                |
+| `tests/site.test.js`      | Missing files, remote requests, icons, page metadata, one `<h1>`, unique ids, ARIA references, preview styles, README links, CSP |
 
 The tests run the real modules in Node with an in-memory `localStorage` (`tests/helpers/browser.js`). The pages themselves were checked in Chrome at 390 px and 1440 px in both themes, with Lighthouse and `html-validate`.
 

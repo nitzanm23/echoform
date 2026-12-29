@@ -12,10 +12,10 @@ import { buildPreviewUrl } from "../utils/urls.js";
 
 /**
  * The frame's document: a copy of the page's preview with every script, frame, link, and event
- * handler removed, the editor styles inlined, and a script that reports the height, allowed by a
- * nonce and nothing else.
+ * handler removed, the editor styles inlined, and the script that reports the height, allowed by
+ * its hash and nothing else.
  */
-function previewDocument(root, css, token) {
+function previewDocument(root, css, token, scriptHash) {
   const clone = root.cloneNode(true);
   clone.hidden = false;
   clone.removeAttribute("aria-hidden");
@@ -40,10 +40,26 @@ function previewDocument(root, css, token) {
         node.removeAttribute(attribute.name);
     }
   }
-  const nonce = crypto.randomUUID().replaceAll("-", "");
   const base = new URL("./", location.href).href;
-  const measure = `const send=()=>parent.postMessage({type:'echoform:preview-size',token:${JSON.stringify(token)},height:document.body.scrollHeight+32},'*');new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline' ${location.origin}; img-src data: https: http:; font-src ${location.origin}; connect-src 'none'; form-action 'none'; base-uri ${location.origin}"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${base}"><style>${css}</style><style>html,body{margin:0;min-height:0;background:#fff;color:#172033}body{padding:16px;display:flow-root;overflow-wrap:anywhere;font:16px/1.6 system-ui,sans-serif;overflow-x:hidden}.landing-preview,.newsletter-preview,.banner-preview{margin:0 auto;max-width:100%;box-shadow:none}.fade-section{opacity:1;transform:none}h1,h2,h3{font-family:system-ui,sans-serif;text-shadow:none}button{pointer-events:none}.landing-preview__services,.landing-preview__testimonials{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.landing-preview__services,.landing-preview__testimonials{grid-template-columns:1fr}.landing-preview__hero{padding:28px 16px}.landing-preview__hero h2{font-size:30px}}[hidden]{display:none!important}</style></head><body>${clone.outerHTML}<script nonce="${nonce}">${measure}</script></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '${scriptHash}'; style-src 'unsafe-inline' ${location.origin}; img-src data: https: http:; font-src ${location.origin}; connect-src 'none'; form-action 'none'; base-uri ${location.origin}"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${base}"><style>${css}</style><style>html,body{margin:0;min-height:0;background:#fff;color:#172033}body{padding:16px;display:flow-root;overflow-wrap:anywhere;font:16px/1.6 system-ui,sans-serif;overflow-x:hidden}.landing-preview,.newsletter-preview,.banner-preview{margin:0 auto;max-width:100%;box-shadow:none}.fade-section{opacity:1;transform:none}h1,h2,h3{font-family:system-ui,sans-serif;text-shadow:none}button{pointer-events:none}.landing-preview__services,.landing-preview__testimonials{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.landing-preview__services,.landing-preview__testimonials{grid-template-columns:1fr}.landing-preview__hero{padding:28px 16px}.landing-preview__hero h2{font-size:30px}}[hidden]{display:none!important}</style></head><body>${clone.outerHTML}<script data-token="${token}">${MEASURE_SCRIPT}</script></body></html>`;
+}
+
+/**
+ * The one script the frame runs: it reports the page's height to the editor, with the token that
+ * proves the message came from this frame. It never changes, so both this frame's policy and the
+ * editor pages' Content-Security-Policy can allow it by its hash (the site tests check the pages'
+ * hash against this text).
+ */
+export const MEASURE_SCRIPT =
+  "const token=document.currentScript.dataset.token;const send=()=>parent.postMessage({type:'echoform:preview-size',token,height:document.body.scrollHeight+32},'*');new ResizeObserver(send).observe(document.body);addEventListener('load',send);send();";
+
+/** The CSP source for MEASURE_SCRIPT: 'sha256-' and its SHA-256 in base64. */
+async function measureHash() {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(MEASURE_SCRIPT),
+  );
+  return `sha256-${btoa(String.fromCharCode(...new Uint8Array(digest)))}`;
 }
 
 /** The editor's styles as one string, for the frame's inline <style>. */
@@ -221,18 +237,19 @@ export function initResponsivePreview(type) {
 
   // --- Rendering the preview ---
   const stylesReady = loadPreviewStyles();
+  const hashReady = measureHash();
   let revision = 0;
   const render = async () => {
     const current = ++revision;
-    let css;
+    let css, hash;
     try {
-      css = await stylesReady;
+      [css, hash] = await Promise.all([stylesReady, hashReady]);
     } catch (error) {
       if (current === revision) notify(error.message, { error: true });
       return;
     }
     if (current !== revision) return;
-    frame.srcdoc = previewDocument(root, css, previewToken);
+    frame.srcdoc = previewDocument(root, css, previewToken, hash);
     scale();
   };
   new MutationObserver(() => {
