@@ -39,7 +39,7 @@
 
 **EchoForm** is a campaign workspace in the browser. One campaign holds a landing page, a newsletter, and a banner that tell the same story: you edit each one with a live preview, link them together, review them, and export the campaign as a standalone HTML file.
 
-It is the largest of my projects so far: 25 pages, accounts, a full create-edit-preview workflow, and 37 automated tests. There is no framework and no build step. Every page is plain HTML, CSS, and ES modules.
+It is the largest of my projects so far: 25 pages, accounts, a full create-edit-preview workflow, and 38 automated tests. There is no framework and no build step. Every page is plain HTML, CSS, and ES modules.
 
 > **Scope:** A frontend demo with no server. Accounts, campaigns, and images are saved in your own browser (`localStorage`), nothing is sent anywhere, and the password reset is a local demonstration without email. EchoForm is a fictional brand, so its pricing, roadmap, AI safety page, and team are product concepts.
 
@@ -107,7 +107,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-The project has **37 tests** written with Node's built-in test runner, so there is nothing to install:
+The project has **38 tests** written with Node's built-in test runner, so there is nothing to install:
 
 ```bash
 npm test
